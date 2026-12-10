@@ -1,0 +1,68 @@
+title: たつき鍼灸マッサージ
+email: tatsuki-sinkyu@icloud.com
+author: たつき鍼灸マッサージ
+copyright: "&copy; {currentYear} たつき鍼灸マッサージ"
+description: >-
+  愛知県小牧市の訪問専門の鍼灸・マッサージです。小牧市・春日井市・岩倉市・北名古屋市とその周辺のご自宅や施設へうかがいます。
+url: "https://tatsuki-sinkyu.com"
+baseurl: ""
+lang: ja
+timezone: Asia/Tokyo
+
+theme: jekyll-theme-yat
+yat:
+  date_format: "%Y年%-m月%-d日"
+theme_color: snowwhite
+brand_color: "#2f6b4f"
+night_mode: "off"
+sitemap: true
+favicon: /favicon.svg
+
+header_pages:
+  - index.md
+  - service.md
+  - insurance.md
+  - fee.md
+  - faq.md
+  - about.md
+  - contact.md
+
+permalink: /blog/:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+defaults:
+  - scope: { path: "", type: pages }
+    values:
+      banner:
+        image: /assets/images/moxa.jpg
+        height: "300px"
+        min_height: "220px"
+        opacity: 0.55
+        background: "#1b1b1b"
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      hidden: [related_posts]
+      banner:
+        image: /assets/images/moxa.jpg
+        height: "300px"
+        min_height: "220px"
+        opacity: 0.55
+        background: "#1b1b1b"
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+  - jekyll-spaceship
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - _old
