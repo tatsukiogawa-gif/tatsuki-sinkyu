@@ -59,3 +59,24 @@ $content-width: {{ site.content_width | default: '920px' }};
   .page-banner .page-banner-inner > *:first-child > :nth-child(1) { font-size: 1.8rem; }
   .page-banner .page-banner-inner > *:first-child > :nth-child(2) { font-size: 1rem; }
 }
+
+// --- トップページの「BLOG」欄 ---
+.home-blog {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid #e3e3e3;
+}
+.section-heading {
+  margin-bottom: 1.5rem;
+  .section-label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .25em;
+    color: $brand-color;
+  }
+  h2 { margin: .2rem 0 0; font-size: 1.45rem; }
+}
+.home-blog .post-list > li .post-title { font-size: 1.2rem; }
+.more-posts { margin-top: 1.5rem; text-align: right; }
+.more-posts a { color: $brand-color; font-weight: 600; }

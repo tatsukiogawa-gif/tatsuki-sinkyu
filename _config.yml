@@ -28,6 +28,7 @@ header_pages:
   - fee.md
   - faq.md
   - about.md
+  - blog.md
   - contact.md
 
 permalink: /blog/:year/:month/:day/:title/

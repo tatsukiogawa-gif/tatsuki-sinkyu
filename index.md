@@ -1,5 +1,6 @@
 ---
 layout: home
+recent_posts: 3
 banner:
   image: /assets/images/moxa.jpg
   height: "620px"
