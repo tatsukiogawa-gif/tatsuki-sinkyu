@@ -1,4 +1,5 @@
 title: たつき鍼灸マッサージ
+tagline: 小牧市・春日井市の訪問マッサージ・訪問鍼灸
 email: tatsuki-sinkyu@icloud.com
 author: たつき鍼灸マッサージ
 copyright: "&copy; {currentYear} たつき鍼灸マッサージ"
@@ -7,6 +8,9 @@ description: >-
 url: "https://tatsuki-sinkyu.com"
 baseurl: ""
 lang: ja
+locale: ja_JP
+twitter:
+  card: summary_large_image
 timezone: Asia/Tokyo
 
 theme: jekyll-theme-yat
@@ -19,7 +23,6 @@ sitemap: true
 favicon: /favicon.svg
 
 header_pages:
-  - index.md
   - service.md
   - insurance.md
   - fee.md
@@ -34,6 +37,9 @@ kramdown:
   input: GFM
 
 defaults:
+  - scope: { path: "" }
+    values:
+      image: /assets/images/moxa.jpg
   - scope: { path: "", type: pages }
     values:
       banner:
