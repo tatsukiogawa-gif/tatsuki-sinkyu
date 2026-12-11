@@ -86,3 +86,34 @@ blockquote {
 .home-blog .post-list > li .post-title { font-size: 1.2rem; }
 .more-posts { margin-top: 1.5rem; text-align: right; }
 .more-posts a { color: $brand-color; font-weight: 600; }
+
+// --- 記事・ページのタイトルが上の見出し（ロゴ・メニュー）と重ならないように ---
+html .page-banner,
+html[data-scroll-status="top"] .page-banner {
+  height: auto !important;
+}
+.page-banner .wrapper { height: auto; width: 100%; box-sizing: border-box; }
+.page-banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  @media screen and (min-width: 801px) {
+    min-height: 300px !important;
+  }
+}
+.page-banner .page-banner-inner {
+  position: relative;
+  top: auto;
+  transform: none;
+  padding: #{$header-height + 24px} 5px 48px;
+  @media screen and (max-width: 800px) {
+    padding: #{$header-height + 20px} 5px 32px;
+  }
+}
+.page-banner .page-banner-inner > *:first-child > :nth-child(1) { line-height: 1.4; }
+
+// --- 記事の下の「前の記事・次の記事」：2行になっても文字が重ならないように ---
+.post-nav {
+  gap: 24px;
+  a { line-height: 1.6; }
+}
