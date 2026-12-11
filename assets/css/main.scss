@@ -60,6 +60,12 @@ $content-width: {{ site.content_width | default: '920px' }};
   .page-banner .page-banner-inner > *:first-child > :nth-child(2) { font-size: 1rem; }
 }
 
+// --- 引用（ブログの日記など）：日本語は斜体にせず、字間も詰めない ---
+blockquote {
+  font-style: normal;
+  letter-spacing: normal;
+}
+
 // --- トップページの「BLOG」欄 ---
 .home-blog {
   margin-top: 3.5rem;
