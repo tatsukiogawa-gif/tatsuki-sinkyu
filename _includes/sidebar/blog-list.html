@@ -1,0 +1,23 @@
+{%- comment -%}
+ブログ一覧の右の欄。年（記事の日付から自動）とカテゴリ（記事の categories）を並べる。
+テーマ既定の欄は、このサイトにない /archives.html と /index.html へリンクするので使わない。
+{%- endcomment -%}
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+<div class="common-list">
+  <ul>
+    {%- for year in years %}
+    <li>
+      <a href="{{ '/blog/' | relative_url }}#{{ year.name }}">
+        {{ year.name }}<span>{{ year.size }}</span>
+      </a>
+    </li>
+    {%- endfor -%}
+    {%- for category in site.categories %}
+    <li>
+      <a href="{{ '/blog/categories/' | relative_url }}#{{ category[0] }}">
+        {{ category[0] }}<span>{{ category[1].size }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

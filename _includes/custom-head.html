@@ -1,0 +1,33 @@
+{%- if page.url == "/" -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "{{ site.url }}/#business",
+  "name": "{{ site.title }}",
+  "description": "愛知県小牧市の訪問専門の鍼灸・マッサージ。ご自宅や施設へうかがって施術します。",
+  "url": "{{ site.url }}/",
+  "email": "{{ site.email }}",
+  "image": "{{ site.url }}/assets/images/moxa.jpg",
+  "priceRange": "¥5,000〜",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "小牧市",
+    "addressRegion": "愛知県",
+    "addressCountry": "JP"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "小牧市" },
+    { "@type": "City", "name": "春日井市" },
+    { "@type": "City", "name": "岩倉市" },
+    { "@type": "City", "name": "北名古屋市" }
+  ],
+  "founder": { "@type": "Person", "name": "小川 樹" },
+  "foundingDate": "2026-08",
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "訪問マッサージ（あん摩マッサージ指圧）" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "訪問鍼灸（はり・きゅう）" } }
+  ]
+}
+</script>
+{%- endif -%}

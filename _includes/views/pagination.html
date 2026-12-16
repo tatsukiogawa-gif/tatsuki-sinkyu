@@ -1,0 +1,55 @@
+{%- comment -%}
+  テーマ（YAT）の pagination.html を上書き。
+  - 文言を日本語に（Read More → 続きを読む）、読了時間は出さない
+  - ページの front matter に recent_posts: N があれば、新しい N 件だけを
+    「BLOG」見出し付きで表示し、ブログ一覧ページへのリンクを付ける（トップページ用）
+{%- endcomment -%}
+{%- if page.paginator -%}
+  {%- assign paginator = page.paginator -%}
+{%- elsif paginator == nil -%}
+  {%- assign paginator = site -%}
+{%- endif -%}
+
+{%- assign posts = paginator.posts -%}
+{%- if page.recent_posts -%}
+  {%- assign posts = site.posts | slice: 0, page.recent_posts -%}
+{%- endif -%}
+
+{%- if posts.size > 0 -%}
+<div class="pagination{% if page.recent_posts %} home-blog{% endif %}">
+  {%- if page.recent_posts -%}
+  <div class="section-heading">
+    <span class="section-label">BLOG</span>
+    <h2>お知らせ・ブログ</h2>
+  </div>
+  {%- endif -%}
+  <ul class="post-list">
+    {%- for post in posts -%}
+    <li>
+      {%- assign date_format = site.yat.date_format | default: "%b %-d, %Y" -%}
+      {% assign article = post.content %}
+      {% assign lang = post.lang %}
+      {%- include functions.html func='get_article_excerpt' -%}
+      {% assign excerpt = return %}
+      {%- assign post_url = post.url | relative_url -%}
+
+      <h2 class="post-title">
+        <a class="post-link" href="{{ post_url }}">{{ post.title | escape }}</a>
+      </h2>
+      <div class="post-meta">
+        <span class="post-date"><i class="fa fa-calendar"></i> {{ post.date | date: date_format }}</span>
+      </div>
+      <a class="post-excerpt" href="{{ post_url }}">
+        <p>{{ excerpt }} <span class="read_more">続きを読む</span></p>
+      </a>
+    </li>
+    {%- endfor -%}
+  </ul>
+
+  {%- if page.recent_posts -%}
+    <p class="more-posts"><a href="{{ '/blog/' | relative_url }}">すべての記事を見る →</a></p>
+  {%- elsif paginator.posts.size < site.posts.size -%}
+    {%- include views/paginator.html -%}
+  {%- endif -%}
+</div>
+{%- endif -%}
